@@ -13,15 +13,22 @@
 
 import type { Produit, ProduitBoutique } from "@/types";
 
-// API de la boutique sur le VPS (Render est abandonné)
-const SOTILMA_API_URL = process.env.SOTILMA_API_URL || "https://boutique-api.sotilma.sn";
+// API de la boutique sur le VPS. Render est abandonné : une ancienne valeur de
+// SOTILMA_API_URL qui y pointe encore (projet Vercel) est ignorée.
+const API_BOUTIQUE = "https://boutique-api.sotilma.sn";
+
+export function apiBoutiqueUrl(valeur: string | undefined): string {
+  const url = (valeur || "").trim().replace(/\/+$/, "");
+  if (!url || /\.onrender\.com$/i.test(new URL(url, API_BOUTIQUE).hostname)) return API_BOUTIQUE;
+  return url;
+}
+
+const SOTILMA_API_URL = apiBoutiqueUrl(process.env.SOTILMA_API_URL);
 const SOTILMA_API_KEY = process.env.SOTILMA_API_KEY;
 
-// Le backend (Render.com, offre gratuite) peut se mettre en veille et mettre
-// jusqu'à 50s à se réveiller sur la première requête. On attend un peu plus
-// longtemps que ça avant d'abandonner, pour ne pas bloquer la page indéfiniment
-// si le service est réellement hors service.
-const BACKEND_TIMEOUT_MS = 60_000;
+// Le VPS ne se met pas en veille (contrairement à Render) : on n'attend pas
+// plus de 20 s avant d'abandonner, pour ne pas bloquer la page.
+const BACKEND_TIMEOUT_MS = 20_000;
 
 function authHeaders(): HeadersInit {
   return SOTILMA_API_KEY ? { "X-API-Key": SOTILMA_API_KEY } : {};
