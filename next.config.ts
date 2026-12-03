@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
         hostname: "twovwpczvblgjdxoyday.supabase.co",
         pathname: "/**",
       },
+      {
+        // Photos des produits stockées sur le serveur de la boutique (plus sur Supabase)
+        protocol: "https",
+        hostname: "boutique-api.sotilma.sn",
+        pathname: "/uploads/**",
+      },
     ],
   },
 };

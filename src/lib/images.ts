@@ -8,6 +8,8 @@ const ALLOWED_IMAGE_HOSTS = new Set([
   "previews.123rf.com",
   "aesie.net",
   "twovwpczvblgjdxoyday.supabase.co",
+  // Photos des produits stockées sur le serveur de la boutique
+  "boutique-api.sotilma.sn",
 ]);
 
 export function isAllowedImageSrc(src: string): boolean {
