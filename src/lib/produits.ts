@@ -8,12 +8,13 @@
 // "use client". Les pages client passent par nos routes internes
 // /api/produits (voir src/lib/shop.ts).
 //
-// Doc backend : https://back-end-site-web.onrender.com/apidocs/
+// Doc backend : https://boutique-api.sotilma.sn/apidocs/
 // ============================================================
 
 import type { Produit, ProduitBoutique } from "@/types";
 
-const SOTILMA_API_URL = process.env.SOTILMA_API_URL || "https://back-end-site-web.onrender.com";
+// API de la boutique sur le VPS (Render est abandonné)
+const SOTILMA_API_URL = process.env.SOTILMA_API_URL || "https://boutique-api.sotilma.sn";
 const SOTILMA_API_KEY = process.env.SOTILMA_API_KEY;
 
 // Le backend (Render.com, offre gratuite) peut se mettre en veille et mettre
