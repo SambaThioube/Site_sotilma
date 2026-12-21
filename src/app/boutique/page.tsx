@@ -93,7 +93,7 @@ function BoutiqueContent() {
 
         {/* ═══════════════════ HERO ═══════════════════ */}
         <section className="relative overflow-hidden bg-white" style={{ borderBottom: "1px solid #E8EFF6" }}>
-          <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:px-12 py-6 text-center">
+          <div className="max-w-3xl mx-auto px-0 sm:px-8 lg:px-12 py-6 text-center">
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
               <p className="font-light text-xs mb-0 leading-none" style={{ color: TEXT_M }}>Les</p>
               <h1 className="font-normal leading-none mb-2" style={{ fontSize: "clamp(1.6rem, 4vw, 3rem)", color: TEXT_D }}>

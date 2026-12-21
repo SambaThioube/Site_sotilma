@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
+import BaykatAISection from "@/components/sections/BaykatAISection";
+import { BrainCircuit, CalendarClock, Smartphone, Sun } from "lucide-react";
 
 /* ─── Tokens ─────────────────────────────────────────── */
 const BLUE    = "#1E72B8";
@@ -62,8 +64,10 @@ function Btn({ href, children, variant = "solid" }: {
 // 1. HERO — plein écran style Solari
 function HeroText() {
   return (
-    <section className="relative w-full overflow-hidden" style={{ minHeight: "92vh" }}>
-      <Image src="/app-banner.jpg" alt="Sotilma" fill className="object-cover object-center" sizes="100vw" priority />
+    // -mt-8 : la page commence à 96 px (pt-24) pour un menu de 64 px, la bannière remonte contre le menu
+    <section className="relative -mt-8 w-full overflow-hidden min-h-[560px] sm:min-h-[92vh]">
+      {/* Sur téléphone, on cadre les téléphones de la bannière : son texte (« Votre ferme dans votre poche ») serait coupé derrière le titre */}
+      <Image src="/app-banner.jpg" alt="Sotilma" fill className="object-cover object-[88%_center] sm:object-center" sizes="100vw" priority />
       <div className="absolute inset-0"
         style={{ background: "linear-gradient(to bottom,rgba(5,20,40,.52) 0%,rgba(5,20,40,.65) 60%,rgba(5,20,40,.72) 100%)" }} />
 
@@ -107,7 +111,8 @@ function HeroText() {
         />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 h-full" style={{ minHeight: "92vh", paddingBottom: "18vh" }}>
+      {/* Téléphone : bannière moins haute (plus de grand vide au-dessus et en dessous du texte) */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 h-full min-h-[560px] py-14 sm:min-h-[92vh] sm:py-0 sm:pb-[18vh]">
         <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
@@ -129,10 +134,15 @@ function HeroText() {
           Surveillance, irrigation et pompage intelligents pour les agriculteurs.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-4">
-          <Btn href="/service" variant="white">Découvrir nos solutions</Btn>
+          className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+          {/* Téléphone : boutons l'un sous l'autre, même largeur et même hauteur */}
+          <Link href="/service"
+            className="inline-flex w-full max-w-[340px] items-center justify-center font-medium text-sm px-8 py-3.5 rounded-full tracking-wide transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5 sm:w-auto"
+            style={{ backgroundColor: "#FFF", color: BLUE, border: "2px solid #FFF" }}>
+            Découvrir nos solutions
+          </Link>
           <Link href="/boutique"
-            className="inline-flex items-center gap-2 font-medium text-sm px-8 py-3.5 rounded-full tracking-wide transition-all hover:opacity-85"
+            className="inline-flex w-full max-w-[340px] items-center justify-center font-medium text-sm px-8 py-3.5 rounded-full tracking-wide transition-all hover:opacity-85 sm:w-auto"
             style={{ border: "2px solid rgba(255,255,255,0.65)", color: "#FFFFFF" }}>
             Voir la boutique
           </Link>
@@ -161,63 +171,31 @@ function DesignedForYou() {
       num: "01",
       label: "Énergie solaire",
       desc:  "100 % autonome, sans facture d'électricité. Panneaux intégrés pour une autonomie totale.",
-      icon: (
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-11 h-11">
-          <circle cx="24" cy="24" r="8"/>
-          <line x1="24" y1="4" x2="24" y2="10"/>
-          <line x1="24" y1="38" x2="24" y2="44"/>
-          <line x1="4" y1="24" x2="10" y2="24"/>
-          <line x1="38" y1="24" x2="44" y2="24"/>
-          <line x1="9.37" y1="9.37" x2="13.6" y2="13.6"/>
-          <line x1="34.4" y1="34.4" x2="38.63" y2="38.63"/>
-          <line x1="38.63" y1="9.37" x2="34.4" y2="13.6"/>
-          <line x1="13.6" y1="34.4" x2="9.37" y2="38.63"/>
-        </svg>
-      ),
+      icon: Sun,
     },
     {
       num: "02",
-      label: "IA BAYKAT",
+      label: "Baykat AI",
       desc:  "Avec BAYKAT, gérez efficacement votre consommation d'eau et prenez des décisions d'arrosage basées sur des données fiables.",
-      icon: (
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-11 h-11">
-          <rect x="10" y="6" width="28" height="36" rx="4"/>
-          <line x1="18" y1="38" x2="30" y2="38"/>
-          <line x1="24" y1="12" x2="24" y2="28"/>
-          <polyline points="18,22 24,28 30,22"/>
-        </svg>
-      ),
+      icon: BrainCircuit,
     },
     {
       num: "03",
       label: "Contrôle à distance",
       desc:  "Pilotez tout depuis votre smartphone. Suivi en temps réel, alertes et automatisations.",
-      icon: (
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-11 h-11">
-          <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z"/>
-          <path d="M4 24h40"/>
-          <path d="M24 4c-5.5 6-8 12-8 20s2.5 14 8 20"/>
-          <path d="M24 4c5.5 6 8 12 8 20s-2.5 14-8 20"/>
-        </svg>
-      ),
+      icon: Smartphone,
     },
     {
       num: "04",
       label: "Automatisation",
       desc:  "Irrigation programmée sans intervention. Votre champ est arrosé même quand vous dormez.",
-      icon: (
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-11 h-11">
-          <circle cx="24" cy="24" r="18"/>
-          <polyline points="24,12 24,24 32,30"/>
-          <circle cx="24" cy="24" r="2" fill="currentColor"/>
-        </svg>
-      ),
+      icon: CalendarClock,
     },
   ];
 
   return (
     <section ref={ref} style={{ backgroundColor: "#FFF", borderTop: "1px solid #E8ECF1" }}>
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+      <div className="max-w-6xl mx-auto px-0 sm:px-10 lg:px-16 py-10">
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }}>
           <SectionHeading
@@ -233,7 +211,12 @@ function DesignedForYou() {
               initial={{ opacity: 0, y: 28 }} animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: i * 0.1 }}
               className="bg-white rounded-2xl p-6 flex flex-col"
-              style={{ border: `1px solid ${COLORS[i]}33`, boxShadow: `0 4px 20px ${COLORS[i]}18`, borderTop: `3px solid ${COLORS[i]}` }}>
+              style={{ border: `1px solid ${COLORS[i]}33`, boxShadow: `0 4px 20px ${COLORS[i]}18` }}>
+
+              {/* Icône */}
+              <span className="mb-4 flex" style={{ color: BLUE }} aria-hidden>
+                <f.icon size={28} strokeWidth={1.75} />
+              </span>
 
               {/* Titre */}
               <p className="font-semibold mb-2" style={{ fontSize: "0.88rem", color: DARK }}>
@@ -319,7 +302,7 @@ function MobileHero() {
 
   return (
     <section ref={ref} style={{ backgroundColor: "white", borderTop: "1px solid #E8ECF1" }}>
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10">
+      <div className="max-w-6xl mx-auto px-0 sm:px-10 lg:px-16 py-10">
 
         {/* En-tête centré */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }}
@@ -363,9 +346,9 @@ function MobileHero() {
             </div>
           </motion.div>
 
-          {/* Image app */}
+          {/* Image app : sur téléphone, juste après le texte et avant les 4 étapes */}
           <motion.div initial={{ opacity: 0, x: 30 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex justify-center items-center">
+            className="order-first flex justify-center items-center lg:order-none">
             <div className="relative" style={{ width: "70%", maxWidth: 280, aspectRatio: "1/1" }}>
               <Image src={screens[0].src} alt="Sotilma Mobile" fill className="object-contain" sizes="300px" />
             </div>
@@ -423,7 +406,7 @@ function CameraAgricoleSection() {
           <div className="mx-auto mb-4" style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: BLUE }} />
           <p style={{ color: MID, fontSize: "1rem" }}>Chaque solution est conçue pour fonctionner sans électricité, dans les zones les plus reculées.</p>
         </motion.div>
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
+        <div className="max-w-6xl mx-auto px-0 sm:px-8 lg:px-12 py-12">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
 
             {/* Bloc Texte */}
@@ -540,7 +523,7 @@ function PompeMobileSection() {
 
   return (
       <section ref={ref} style={{ backgroundColor: "#FFF", borderTop: "1px solid #E8ECF1" }}>
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
+        <div className="max-w-6xl mx-auto px-0 sm:px-8 lg:px-12 py-12">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
 
             {/* Image */}
@@ -670,7 +653,7 @@ function ServiceSotilmaSection() {
             </div>
 
             {/* CHANGEMENT ICI : Changement de pb-12 à pb-24 pour ajouter un grand espace en bas à l'extérieur des cartes */}
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pb-24 pt-4">
+            <div className="max-w-6xl mx-auto px-0 sm:px-8 lg:px-12 pb-24 pt-4">
 
                 {/* Grille principale mettant les cartes côte à côte sur écran large */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -683,8 +666,7 @@ function ServiceSotilmaSection() {
                         className="bg-white rounded-2xl p-6 flex flex-col items-center text-center"
                         style={{
                             border: `1px solid ${COLORS[0]}33`,
-                            boxShadow: `0 4px 20px ${COLORS[0]}18`,
-                            borderTop: `3px solid ${COLORS[0]}`
+                            boxShadow: `0 4px 20px ${COLORS[0]}18`
                         }}
                     >
                         <div className="mb-4">
@@ -715,8 +697,7 @@ function ServiceSotilmaSection() {
                         className="bg-white rounded-2xl p-6 flex flex-col items-center text-center"
                         style={{
                             border: `1px solid ${COLORS[1]}33`,
-                            boxShadow: `0 4px 20px ${COLORS[1]}18`,
-                            borderTop: `3px solid ${COLORS[1]}`
+                            boxShadow: `0 4px 20px ${COLORS[1]}18`
                         }}
                     >
                         <div className="mb-4">
@@ -761,7 +742,7 @@ function VanneConnecterSection() {
 
   return (
       <section ref={ref} style={{ backgroundColor: "#FFF", borderTop: "1px solid #E8ECF1" }}>
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
+        <div className="max-w-6xl mx-auto px-0 sm:px-8 lg:px-12 py-12">
           {/* Conteneur principal en Grille */}
           <div className="grid lg:grid-cols-2 gap-10 items-center">
 
@@ -892,6 +873,7 @@ export default function HomePage() {
   return (
     <>
       <HeroText />
+      <BaykatAISection />
       <DesignedForYou />
       <MobileHero />
       <ServiceSotilmaSection/>

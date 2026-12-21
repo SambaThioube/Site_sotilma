@@ -11,7 +11,6 @@ const MID = "#5A7A94";
 
 const cardStyle = (color: string) => ({
     border: `1px solid ${color}33`,
-    borderTop: `3px solid ${color}`,
     boxShadow: `0 6px 20px ${color}18`,
 });
 
@@ -46,7 +45,7 @@ export default function Service() {
         <main className="w-full min-w-0 overflow-x-hidden">
             {/* ── HERO ── */}
             <section className="relative" style={{ backgroundColor: LIGHT }}>
-                <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
+                <div className="max-w-6xl mx-auto px-0 sm:px-8 py-10">
                     <div className="grid lg:grid-cols-2 gap-6 items-center">
 
                         <Reveal from="left">
@@ -83,7 +82,7 @@ export default function Service() {
 
             {/* ── FEATURES ── */}
             <section style={{ backgroundColor: LIGHT, borderTop: "1px solid #E8EFF6", borderBottom: "1px solid #E8EFF6" }}>
-                <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
+                <div className="max-w-6xl mx-auto px-0 sm:px-8 py-10">
                     <div className="grid lg:grid-cols-2 gap-8 items-center">
 
                         <Reveal from="left">
@@ -112,7 +111,7 @@ export default function Service() {
             </section>
 
             <section className="w-full min-w-0" style={{ backgroundColor: "#F5F9FD" }}>
-                <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+                <div className="mx-auto w-full max-w-6xl min-w-0 px-0 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
                     {/* En-tête de section principal */}
                     <motion.div className="mx-auto mb-16 flex w-full max-w-3xl min-w-0 flex-col items-center px-2 text-center"
                                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
