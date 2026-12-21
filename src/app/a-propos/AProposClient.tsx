@@ -109,7 +109,7 @@ ${form.message}
 
             {/* ══ 1. HEADER — titre centré + barre bleue ══ */}
             <section className="bg-white" style={{borderBottom: "1px solid #E8EFF6"}}>
-                <div className="max-w-2xl mx-auto px-6 sm:px-10 py-10 text-center">
+                <div className="max-w-2xl mx-auto px-0 sm:px-10 py-10 text-center">
                     <Reveal>
                         <p className="text-[10px] font-medium tracking-[0.35em] uppercase mb-3" style={{color: BLUE}}>
                             À PROPOS DE NOUS
@@ -144,7 +144,7 @@ ${form.message}
 
             {/* ══ 3. NOTRE HISTOIRE ══ */}
             <section style={{backgroundColor: LIGHT, borderBottom: "1px solid #E8EFF6"}}>
-                <div className="max-w-2xl mx-auto px-6 sm:px-10 py-14">
+                <div className="max-w-2xl mx-auto px-0 sm:px-10 py-14">
                     <Reveal>
                         <div className="text-center mb-8">
                             <p className="text-[10px] font-medium tracking-[0.35em] uppercase mb-3"
@@ -203,7 +203,7 @@ ${form.message}
 
             {/* ══ 4. NOS RÉALISATIONS — galerie style Solari gallery ══ */}
             <section className="bg-white pb-16 md:pb-24" style={{borderBottom: "1px solid #E8EFF6"}}>
-                <div className="max-w-4xl mx-auto px-6 sm:px-10 pt-14 pb-10 text-center">
+                <div className="max-w-4xl mx-auto px-0 sm:px-10 pt-14 pb-10 text-center">
                     <Reveal>
                         <p className="text-[10px] font-medium tracking-[0.35em] uppercase mb-3" style={{color: BLUE}}>
                             GALERIE
@@ -225,7 +225,7 @@ ${form.message}
             </section>
 
             <section id="contact" style={{backgroundColor: "#F5F9FD"}}>
-                <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-10 md:py-14">
+                <div className="max-w-6xl mx-auto px-0 sm:px-8 lg:px-12 py-10 md:py-14">
 
                     {/* En-tête de section */}
                     <motion.div className="text-center mb-12"
@@ -344,7 +344,7 @@ ${form.message}
 
                                     <button type="submit" disabled={state === "loading"}
                                             className="px-8 py-3.5 font-normal text-sm transition-all hover:opacity-85 disabled:opacity-50"
-                                            style={{backgroundColor: GOLD, color: DARK, borderRadius: 40}}>
+                                            style={{backgroundColor: BLUE, color: "#FFFFFF", borderRadius: 40}}>
                                         {state === "loading" ? "Envoi en cours…" : "Envoyer la demande"}
                                     </button>
                                 </form>
